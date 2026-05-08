@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI就在身边 · AI All Around You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5F5F0;--dark:#1A1A1A;--dark-soft:#333;--muted:#86868B;--lb:#F0EDE8;--aw:#CC4E3C;--aw2:#E07B5A;--ag:#C9A84C;--agreen:#3D7A4A;--ab:#3878C8;--r:20px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--cream);color:var(--dark);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.7;overflow-x:hidden;}
+.c{max-width:1080px;margin:0 auto;padding:0 40px;}@media(max-width:768px){.c{padding:0 20px;}}
+.fu{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;}
+.fu.visible{opacity:1;transform:translateY(0);}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;background:#fff;border-bottom:1px solid rgba(0,0,0,.1);box-shadow:0 1px 10px rgba(0,0,0,.07);}
+.ni{display:flex;align-items:stretch;justify-content:center;max-width:1100px;margin:0 auto;padding:0 20px;flex-wrap:nowrap;}
+.ni a{display:flex;align-items:center;gap:6px;padding:12px 13px;font-size:11.5px;font-weight:500;color:#666;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-bottom-color .2s;line-height:1;}
+.ni a:hover{color:#CC4E3C;border-bottom-color:#CC4E3C;}
+.ni a.saa{color:#CC4E3C;font-weight:600;border-bottom-color:#CC4E3C;}
+.ni-sep{margin:0 2px;color:#ddd;font-size:11px;display:flex;align-items:center;}
+.sp{height:52px;}
+@media(max-width:700px){
+  .ni a{padding:10px 7px;font-size:10.5px;gap:2px;}
+  .ni-sep{margin:0 1px;}
+}
+
+/* HERO */
+.hero{min-height:110vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 40px 100px;position:relative;overflow:hidden;background:var(--cream);}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.1),transparent);}
+.hero-ey{font-size:13px;font-weight:500;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:18px;}
+.hero h1{font-family:'Noto Serif SC',Georgia,serif;font-size:clamp(46px,6.5vw,88px);font-weight:900;line-height:1.1;letter-spacing:-.03em;margin-bottom:10px;max-width:860px;}
+.hero h1 .hi{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;color:var(--accent-warm);}
+.hsub-zh{font-size:clamp(17px,2.2vw,21px);color:var(--dark);max-width:560px;margin:0 auto 8px;line-height:1.7;font-weight:400;}
+.hsub-en{font-family:'Playfair Display',Georgia,serif;font-size:clamp(13px,1.4vw,15px);font-style:italic;color:var(--muted);max-width:520px;margin:0 auto 36px;line-height:1.6;}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;}
+.hs{text-align:center;}
+.hsn{font-family:'Noto Serif SC',serif;font-size:40px;font-weight:900;color:var(--aw);display:block;line-height:1.1;}
+.hsn-en{font-family:'Playfair Display',serif;font-style:italic;font-size:11px;color:var(--muted);display:block;margin-bottom:2px;}
+.hsl{font-size:14px;color:var(--dark-soft);font-weight:400;}
+.hsl-en{font-size:12px;color:var(--muted);font-style:italic;}
+.sh{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);animation:bu 2.2s ease-in-out infinite;font-size:13px;font-weight:500;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px;}
+@keyframes bu{0%,100%{transform:translateX(-50%) translateY(0);opacity:.5}50%{transform:translateX(-50%) translateY(6px);opacity:1}}
+
+/* SECTIONS */
+.seb{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.st{font-family:'Noto Serif SC',Georgia,serif;font-size:clamp(34px,4.2vw,52px);font-weight:900;line-height:1.1;letter-spacing:-.025em;}
+.st-en{font-family:'Playfair Display',Georgia,serif;font-size:clamp(13px,1.4vw,16px);font-weight:400;font-style:italic;color:var(--muted);line-height:1.5;margin-top:6px;}
+.ss{font-size:17px;color:var(--dark-soft);margin-top:14px;font-weight:300;line-height:1.7;max-width:520px;}
+.ss-en{font-family:'Playfair Display',Georgia,serif;font-size:14px;font-style:italic;color:var(--muted);margin-top:6px;font-weight:400;line-height:1.6;max-width:520px;}
+
+/* BENTO & WIDE */
+.cs{padding:120px 0;}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.bento{grid-template-columns:1fr;}}
+.bc{border-radius:var(--r);overflow:hidden;position:relative;cursor:default;transition:transform .4s ease;}
+.bc:hover{transform:scale(1.012);}
+.bc.s2{grid-column:span 2;}@media(max-width:560px){.bc.s2{grid-column:span 1;}}
+.bi{width:100%;height:260px;display:flex;align-items:center;justify-content:center;font-size:80px;overflow:hidden;}
+.bc.s2 .bi{height:320px;}
+.bb{padding:28px 28px 32px;}
+.bt{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:50px;margin-bottom:12px;}
+.bb h3{font-family:'Noto Serif SC',Georgia,serif;font-size:21px;font-weight:700;margin-bottom:8px;}
+.bb p{font-size:15px;color:var(--dark-soft);font-weight:300;line-height:1.75;}
+.bb p+b{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:6px;font-weight:400;}
+
+/* Bento themes */
+.bc.w .bi{background:linear-gradient(160deg,#fbeae4,#f5c9b8);}
+.bc.w .bt{background:rgba(204,78,60,.1);color:var(--aw);}
+.bc.g .bi{background:linear-gradient(160deg,#eaf4ec,#c8e8d0);}
+.bc.g .bt{background:rgba(61,122,74,.1);color:var(--agreen);}
+.bc.y .bi{background:linear-gradient(160deg,#fdf3dc,#f0d9a0);}
+.bc.y .bt{background:rgba(201,168,76,.15);color:#8B6914;}
+.bc.b .bi{background:linear-gradient(160deg,#eaeff7,#c5daf0);}
+.bc.b .bt{background:rgba(56,120,200,.1);color:var(--ab);}
+.bc.s .bi{background:linear-gradient(160deg,#f0efec,#ddd8d0);}
+.bc.s .bt{background:rgba(100,100,100,.1);color:var(--muted);}
+.bc.dk{background:var(--dark);}
+.bc.dk .bb{color:white;}
+.bc.dk .bb p{color:rgba(255,255,255,.55);}
+.bc.dk .bb h3{color:white;}
+
+/* DARK BAND */
+.bd{background:var(--dark);color:white;padding:100px 0;text-align:center;}
+.bd .seb{color:rgba(255,255,255,.35);}
+.bd .st-en{color:rgba(255,255,255,.5);}
+.bd .ss{color:rgba(255,255,255,.65);}
+.bd .ss-en{color:rgba(255,255,255,.45);}
+
+/* STATS */
+.sss{background:var(--dark);color:white;padding:80px 0;}
+.sgg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);border-radius:var(--r);overflow:hidden;}
+.si{background:var(--dark);padding:52px 36px;text-align:center;}
+.sn{font-family:'Noto Serif SC',Georgia,serif;font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--aw2);display:block;}
+.sl{font-size:15px;color:rgba(255,255,255,.55);margin-top:10px;font-weight:300;}
+@media(max-width:640px){.sgg{grid-template-columns:1fr;}}
+
+/* QUOTE */
+.qb{background:linear-gradient(160deg,var(--lb),var(--cream));border-top:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);}
+.qi{max-width:780px;margin:0 auto;padding:120px 40px;text-align:center;}
+.qt{font-family:'Noto Serif SC',Georgia,serif;font-size:clamp(22px,3.2vw,36px);line-height:1.5;font-weight:400;letter-spacing:-.01em;}
+.qt em{font-style:italic;color:var(--aw);}
+.qa{font-size:15px;color:var(--muted);margin-top:28px;font-weight:400;}
+
+/* PRECAUTIONS */
+.prc{padding:120px 0;}
+.prch{margin-bottom:60px;}
+.wc{background:white;border-radius:var(--r);padding:36px 32px;box-shadow:0 2px 16px rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.05);}
+.wci{font-size:36px;margin-bottom:16px;}
+.wc h4{font-size:20px;font-weight:600;margin-bottom:10px;font-family:'Noto Serif SC',serif;}
+.wc p{font-size:15px;color:var(--dark-soft);line-height:1.85;font-weight:300;}
+.wc p+b{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:8px;font-weight:400;}
+/* alert box */
+.alt{background:#2C0C08;color:white;border-radius:var(--r);padding:36px 40px;margin-top:52px;}
+.alt-inner{display:flex;gap:20px;align-items:flex-start;}
+.alt-ic{font-size:36px;flex-shrink:0;}
+.alt h3{font-size:22px;font-weight:700;margin-bottom:10px;font-family:'Noto Serif SC',serif;}
+.alt p{font-size:16px;color:rgba(255,255,255,.7);line-height:1.8;font-weight:300;}
+.alt p strong{color:white;}
+
+/* TIMELINE */
+.tl{padding:120px 0;background:white;}
+.tlw{position:relative;padding-left:52px;}
+.tlw::before{content:'';position:absolute;left:18px;top:8px;bottom:8px;width:2px;background:rgba(0,0,0,.08);}
+.tli{position:relative;padding:0 0 48px;}
+.tli:last-child{padding-bottom:0;}
+.tld{position:absolute;left:-38px;top:8px;width:18px;height:18px;background:var(--aw);border-radius:50%;border:4px solid white;box-shadow:0 0 0 2px var(--aw);}
+.tln{font-size:57px;font-weight:900;font-family:'Noto Serif SC',serif;color:rgba(0,0,0,.06);line-height:1;letter-spacing:-.04em;}
+.tli h3{font-size:22px;font-weight:700;margin:-6px 0 10px;font-family:'Noto Serif SC',serif;}
+.tli p{font-size:16px;color:var(--dark-soft);font-weight:300;line-height:1.8;}
+
+/* FAQ */
+.fqs{padding:120px 0;}
+.fql{margin-top:52px;}
+.fqi{border-bottom:1px solid rgba(0,0,0,.08);}
+.fqq{display:flex;align-items:center;justify-content:space-between;padding:24px 0;cursor:pointer;font-size:18px;font-weight:500;font-family:'Noto Serif SC',serif;user-select:none;transition:color .2s;}
+.fqq:hover{color:var(--aw);}
+.fqq::after{content:'';width:12px;height:12px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);flex-shrink:0;margin-left:12px;transition:transform .3s;}
+.fqi.open .fqq::after{transform:rotate(45deg);}
+.fqa{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease;padding:0 0 0;}
+.fqi.open .fqa{max-height:400px;padding-bottom:28px;}
+.fqa p{font-size:16px;color:var(--dark-soft);line-height:1.9;font-weight:300;}
+
+/* TOOL ROW */
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:36px 0;}
+@media(max-width:700px){.pr{grid-template-columns:1fr;}}
+.pt{padding:28px 0;}
+.pt h3{font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700;line-height:1.25;margin-bottom:10px;}
+.pv{border-radius:var(--r);min-height:280px;display:flex;align-items:center;justify-content:center;font-size:90px;overflow:hidden;}
+
+/* TUTORIAL */
+.tut-section{padding:120px 0 0;background:var(--cream);}
+.tut-alt{background:var(--lb);padding:80px 0;border-top:1px solid rgba(0,0,0,.04);}
+
+/* EN subtitle/badge style */
+.en-note{display:block;font-size:14px;color:var(--dark-soft);font-style:italic;font-weight:300;font-family:'Playfair Display',Georgia,serif;margin-top:6px;line-height:1.6;}
+.en-label{font-size:12px;color:var(--muted);font-style:italic;font-family:'Playfair Display',Georgia,serif;display:block;margin-top:4px;}
+.pro-tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--aw);margin-bottom:12px;display:block;}
+
+footer{background:var(--dark);color:rgba(255,255,255,.45);text-align:center;padding:48px 24px;font-size:13px;line-height:1.8;}
+footer strong{color:rgba(255,255,255,.8);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav"><div class="ni">
+<a href="#hero" class="saa">首页 · Home</a>
+<span class="ni-sep">|</span><a href="#real-stories">真实故事 · Real Stories</a>
+<span class="ni-sep">|</span><a href="#which-ai">AI是什么 · What is AI</a>
+<span class="ni-sep">|</span><a href="#why-learn">为什么学AI · Why Learn</a>
+<span class="ni-sep">|</span><a href="#safety">安全须知 · Safety</a>
+<span class="ni-sep">|</span><a href="#how-start">起点起步 · Getting Started</a>
+<span class="ni-sep">|</span><a href="#faq">常见问答 · FAQ</a>
+<span class="ni-sep">|</span><a href="#tutorial1">基础教程 · Tutorials</a>
+</div></nav>
+<div class="sp"></div>
+
+<!-- ======== HERO ======== -->
+<section class="hero" id="hero">
+  <div class="hero-ey fu">让科技温暖每一个晚年 · Make Technology Warm Every Senior Life</div>
+  <h1 class="fu" style="transition-delay:.1s">AI<em class="hi">就在</em>身边 <span style="font-size:.45em;font-family:'Playfair Display',serif;font-weight:400;font-style:italic;color:var(--dark-soft);vertical-align:middle;letter-spacing:-.5px">· AI All Around You</span></h1>
+  <p class="hsub-zh fu" style="transition-delay:.2s">人工智能不是冰冷的科技概念。<br>它就在邻居王阿姨的画里，在李叔叔的体检报告上，在爷爷奶奶的老照片里。</p>
+  <p class="hsub-en fu" style="transition-delay:.25s">AI isn't a cold piece of tech. It lives in Aunt Wang's paintings, Uncle Li's lab reports,<br>and your grandparents' old photos — brought back to life.</p>
+  <div class="hero-stats fu" style="transition-delay:.35s">
+    <div class="hs"><span class="hsn-en">Population  ·  人口</span><span class="hsn">2.9亿</span><span class="hsl">中国60岁以上人口（2024）</span><span class="hsl-en">285M+ adults 60+ in China, 2024</span></div>
+    <div class="hs"><span class="hsn-en">Reach  ·  触网率</span><span class="hsn">65<sup style="font-size:.45em">%</sup></span><span class="hsl">一线城市老年人已联网</span><span class="hsl-en">65% of urban seniors online</span></div>
+    <div class="hs"><span class="hsn-en">Cost  ·  免费</span><span class="hsn">0元</span><span class="hsl">主流AI工具永久免费</span><span class="hsl-en">Major AI tools, 100% free forever</span></div>
+  </div>
+  <div class="sh"><span>向下探索 · Scroll</span><span style="font-size:20px;line-height:1">↓</span></div>
+</section>
+
+<!-- ======== REAL STORIES ======== -->
+<section class="cs" id="real-stories">
+<div class="c">
+  <div class="seb fu">真实故事 · True Stories</div>
+  <h2 class="st fu">他们，正在用AI</h2><span class="st-en fu" style="margin-top:10px">Real people. Real AI stories.</span>
+  <p class="ss fu">下面这些人，都在用AI做真实的事。</p>
+  <p class="ss-en fu">Meet the people already using AI to enrich their everyday lives.</p>
+
+  <div class="bento">
+
+    <div class="bc w s2 fu">
+      <div class="bi">🖼️</div>
+      <div class="bb">
+        <span class="bt">情感 · 情感价值 · Emotion</span>
+        <h3>王阿姨，72岁，AI修复了40张老照片</h3>
+        <p>"我儿子在外地工作，把年轻时候和爱人的结婚照发给了一个AI工具，它帮我<em>去噪点、补裂纹、把黑白变彩色</em>，还生成了动态视频。<br><br>
+          我拿着修复的照片去社区茶话会，每个老姐妹都羡慕得不行。以前觉得AI是年轻人的玩意儿，现在觉得它是<em>帮我把青春留住</em>的人。"</p>
+        <b>"My son works away from home. I sent our wedding photo through an AI restorer — it removed the noise, filled the cracks, turned black & white into colour, even made it moving.<br>
+        "At our community gathering, all the friends were envious. I used to think AI was for young people. Now I know it's the keeper of my youth."</b>
+      </div>
+    </div>
+
+    <div class="bc g fu" style="transition-delay:.08s">
+      <div class="bi">💊</div>
+      <div class="bb">
+        <span class="bt">健康 · 健康助手 · Health</span>
+        <h3>李叔：AI翻译体检报告</h3>
+        <p>"以前拿报告看不懂那些缩写术语。现在我让AI<em>逐条给我翻译</em>，哪项超标了、要注意什么，一清二楚。"</p>
+        <b>"Before, I couldn't understand the abbreviations on my test results. Now AI translates every item line by line — what's off and what I need to watch."</b>
+      </div>
+    </div>
+
+    <div class="bc y fu" style="transition-delay:.12s">
+      <div class="bi">📝</div>
+      <div class="bb">
+        <span class="bt">文艺 · AI写作 · Arts</span>
+        <h3>张老师，68岁，AI诗友</h3>
+        <p>"诗社定了个秋游主题，叫AI给我写了3首七言，我选了一首改了两句发群里，所有人都夸宝刀未老。<br>其实我知道，<em>是AI给了我底气</em>。"</p>
+        <b>"Our poetry club chose a theme — I asked AI for three qi-yan poems, picked one, tweaked two lines, and posted. Everyone said I still had it.<br>Deep inside, I know: <em>AI gave me the courage.</em>"</b>
+      </div>
+    </div>
+
+    <div class="bc dk s2 fu" style="transition-delay:.04s">
+      <div class="bi" style="font-size:60px">🗺️</div>
+      <div class="bb">
+        <span class="bt" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)">生活 · AI规划 · Lifestyle</span>
+        <h3>陈阿姨的三人港澳行，AI全程定好</h3>
+        <p>68岁的陈阿姨把想去的时间、两名老姐妹的名字和预算发给AI，AI帮她把<em>机票、酒店、路线、签证材料、必打卡景点清单</em>全整理好。<br>现在她每天按计划走，成了小区有名的旅游达人。<br><span class="en">2026 Madam Chen · The Eighth Wonder of the Block</span></p>
+      </div>
+    </div>
+
+    <div class="bc b fu" style="transition-delay:.18s">
+      <div class="bi">🌍</div>
+      <div class="bb">
+        <span class="bt">无障碍 · 翻译 · Accessible</span>
+        <h3>去国外探亲，AI当同声传译</h3>
+        <p>"在国外旅行，AI<em>实时把路人的话、餐馆菜单</em>翻成中文读给我听，根本不用学英语，跟当地人聊天也不耽误。"</p>
+        <b>"Traveling abroad, AI translates what strangers say and restaurant menus in real time. No English needed."</b>
+      </div>
+    </div>
+
+    <div class="bc s fu" style="transition-delay:.22s">
+      <div class="bi">👶</div>
+      <div class="bb">
+        <span class="bt">家庭 · 祖孙互动 · Family</span>
+        <h3>赵爷爷成了孙子的AI老师</h3>
+        <p>"孙子问我游戏人物是谁，我让AI查了一下，日语典故和历史背景都告诉他。现在孙子<em>反过来向我请教</em>，有史以来第一次！"</p>
+        <b>"My grandson asked about a game character. I had AI look it up — explained the references, history, everything. Now he comes to me for answers. Never happened before!"</b>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ======== DATA STRIP ======== -->
+<div style="background:var(--dark);padding:80px 0;">
+<div class="c">
+  <div class="sgg">
+    <div class="si">
+      <span class="sn">2.9亿</span>
+      <div class="sl">中国60岁以上人口（2024）</div>
+      <div class="sl" style="color:rgba(255,255,255,.35);font-size:13px;">285M+ adults 60+ in China — a wave of history</div>
+    </div>
+    <div class="si">
+      <span class="sn">65%</span>
+      <div class="sl">一线城市老年人已联网用手机</div>
+      <div class="sl" style="color:rgba(255,255,255,.35);font-size:13px;">Smartphone adoption among urban seniors</div>
+    </div>
+    <div class="si">
+      <span class="sn">0元</span>
+      <div class="sl">主流AI工具永久免费使用</div>
+      <div class="sl" style="color:rgba(255,255,255,.35);font-size:13px;">Major AI tools free for everyday users</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======== AI是什么 ======== -->
+<section id="which-ai" style="padding:140px 40px 0">
+<div class="c">
+  <div class="seb fu">您可能听说过 · You've Heard of It</div>
+  <h2 class="st fu">AI到底是什么？<br><span class="st-en fu" style="margin-top:10px;">One simple metaphor is all you need.</span></h2>
+</div>
+</section>
+<section style="padding-bottom:120px">
+<div class="c">
+  <div class="c" style="max-width:1040px"><div class="qb" style="border-radius:var(--r);margin:0 0 0 40px;max-width:none">
+    <div class="qi fu">
+      <p class="qt">AI不是魔法，它是一位<em>永不疲倦、读过海量书籍</em>的助教——<br>您说什么它都能帮上忙，但您要告诉它您要什么。</p>
+      <span class="en">Your always-on, well-read personal assistant.</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px">
+    <div class="wc fu" style="margin:0">
+      <div class="wci">🗣️</div>
+      <h4>对话 AI · Chatbot</h4>
+      <p>像跟朋友聊天一样，您问它答。从天气到健康，从养花到历史，无所不知。</p>
+      <b>A conversation partner for anything — health, weather, recipes, history.</b>
+    </div>
+    <div class="wc fu" style="margin:0;transition-delay:.1s">
+      <div class="wci">🎨</div>
+      <h4>创意 AI · Creative</h4>
+      <p>输入文字描述就能画图、写诗、编曲，您的生活也能像艺术家一样丰富多彩。</p>
+      <b>Describe something in words — AI draws it, writes a poem, or composes music.</b>
+    </div>
+    <div class="wc fu" style="margin:0;transition-delay:.2s">
+      <div class="wci">🔍</div>
+      <h4>分析 AI · Analyzer</h4>
+      <p>比搜索引擎更聪明，能帮您快速整理新闻、对比产品价格、解读医保政策变化。</p>
+      <b>Smarter than a search engine — turns raw info into plain answers you can act on.</b>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ======== 为什么学AI ======== -->
+<section id="why-learn" style="padding:0">
+  <div class="bd">
+    <div class="c">
+      <div class="seb fu">为什么要学 · Why Bother · Why AI</div>
+      <h2 class="st fu" style="color:white;max-width:680px">学AI不等于当程序员</h2><br><span class="st-en" style="margin-top:10px;color:rgba(255,255,255,.6)">Learning AI doesn't mean learning to code.</span>
+      <p class="ss fu" style="margin-top:14px;max-width:480px">它是帮您生活更方便的工具。年纪从来不是距离。<br><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,.6)">It's a tool that makes life easier. Age has never mattered.</span></p>
+    </div>
+  </div>
+  <div style="background:var(--dark);padding-bottom:120px;">
+  <div class="c">
+    <div class="pr">
+      <div class="pt fu"><span class="pro-tag">每天10分钟 · 10 min a day</span><h3 style="color:white">不用学编程<br>随时随地就可以开始</h3><p style="color:rgba(255,255,255,.75);font-weight:300">跟AI对话就像跟孩子聊天。不会打字？说话也行。<br><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:rgba(255,255,255,.45)"="">Talking to AI feels like chatting with a grandchild. Just speak.</span></p></div>
+      <div class="pv fu" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);min-height:280px">🎯</div>
+    </div>
+    <div class="pr">
+      <div class="pv fu" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);min-height:280px">💪</div>
+      <div class="pt fu"><span class="pro-tag" style="color:#B8D48A">大脑锻炼 · Brain Food</span><h3 style="color:white">学新东西<br>本身就是最好的健脑操</h3><p style="color:rgba(255,255,255,.75);font-weight:300">老年人学习新技能能显著延缓认知衰退。<br><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:rgba(255,255,255,.45)"">New skills = stronger brain. Science backs this up.</span></p></div>
+    </div>
+    <div class="pr">
+      <div class="pt fu"><span class="pro-tag" style="color:#8FC4E8">全家受益 · Family Wins</span><h3 style="color:white">AI让您和子女<br>有了共同话题</h3><p style="color:rgba(255,255,255,.75);font-weight:300">不再是"照顾好自己"，而是"您看我用AI做了什么有趣的事"。<br><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:rgba(255,255,255,.45)"">Now you share excitement, not just reminders.</span></p></div>
+      <div class="pv fu" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);min-height:280px">🏠</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ======== 安全须知 ======== -->
+<section class="prc" id="safety">
+<div class="c">
+  <div class="prch">
+    <div class="seb fu">先学会保护自己 · Guard What Matters</div>
+    <h2 class="st fu">用好AI</h2><br><span class="st-en">Use AI safely · Guard what matters.</span>
+    <p class="ss fu">骗子也在用同样的AI技术。知道AI能做什么，才知道怎么防。<br><span style="font-family:'Playfair Display',serif;font-style:italic;color:var(--muted);font-size:15px">Scammers use AI too — knowing what AI can do is half the protection.</span></p>
+  </div>
+
+  <div class="alt fu">
+    <div class="alt-inner">
+      <div class="alt-ic">🚨</div>
+      <div>
+        <h3>最新骗局：AI冒充"子女""警察"要钱的 · AI Deepfake Scam Alert</h3>
+        <p>不法分子利用 AI 声音克隆、AI换脸视频冒充您的亲人或自称警察、客服，说出正确家庭信息后要求您"转保密资金""交保证金""点链接验证身份"。<br>
+        Remember: <strong>凡是让您转账、打款、点链接、给验证码的，一律要当面或者打电话确认。</strong> <br><em style="color:rgba(255,255,255,.5);font-size:14px">Hang up. Call back on a number you already have. Always confirm.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;">
+    <div class="wc fu">
+      <div class="wci">🔒</div>
+      <h4>守住几条红线 · Red Lines</h4>
+      <p>验证码是最高机密，任何人要都给不得——哪怕"儿子出事了"（先回拨确认）。<br><br>
+      银行卡号和密码永远不跟AI提及。<br><br>
+      遇到"AI炒股稳赚""AI算命改运""下载APP赚大钱"——立即关掉，全是骗局。<br><br>
+      大事一定要和子女商量，不独自做决定。</p>
+      <b style="font-size:12px;color:var(--muted);font-style:italic;font-family:'Playfair Display',serif">No OTP sharing · No account details to AI · Verify before you act.</b>
+    </div>
+    <div class="wc fu" style="transition-delay:.1s">
+      <div class="wci">✅</div>
+      <h4>这些完全可以放心用 · Go Ahead & Use</h4>
+      <p>用AI查天气、查药价、查公交时间——纯信息服务，零风险。<br><br>
+      让AI帮你翻译菜谱、解释体检报告——做参考，最终决策找医生。<br><br>
+      修复照片、写家书、做旅行计划——纯乐趣和实用，不涉及钱。<br><br>
+      AI聊天解闷——24小时在线的朋友。</p>
+      <b style="font-size:12px;color:var(--muted);font-style:italic;font-family:'Playfair Display',serif">Weather, recipes, photo repair, travel, conversation — safe & useful.</b>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ======== 零起点起步 ======== -->
+<section class="tl" id="how-start">
+<div class="c">
+  <div style="text-align:center;margin-bottom:72px">
+    <div class="seb fu">一步一个脚印 · Start Now, Start Simple</div>
+    <h2 class="st fu">今天就可以开始</h2><span class="st-en" style="margin-top:10px">You can start today. Here's how.</span>
+    <p class="ss fu" style="margin:14px auto 0;max-width:440px">一部手机就够。不用懂英语，不用会用电脑。<br><span style="font-family:'Playfair Display',serif;font-style:italic;color:var(--muted);font-size:15px">Your smartphone is all you need. No English. No computer.</span></p>
+  </div>
+  <div class="tlw">
+    <div class="tli fu"><div class="tld"></div><span class="tln">01</span><h3>打开您的手机 · Pick Up Your Phone</h3><p>智能手机就是您通往AI世界的入口。打开微信、浏览器或应用商店，很多AI工具只需要下载一个小APP——楼下手机店的老板也可以帮您装。</p></div>
+    <div class="tli fu" style="transition-delay:.05s"><div class="tld"></div><span class="tln">02</span><h3>下载一个AI助手 · Install an AI App</h3><p>推荐从 <strong>文心一言</strong> 或 <strong>豆包</strong> 开始，免费。在应用商店搜索名字，按下"安装"即可——跟装微信一样简单。<br><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Search in your app store — Ernie Bot or Doubao are good first picks.</b></p></div>
+    <div class="tli fu" style="transition-delay:.1s"><div class="tld"></div><span class="tln">03</span><h3>说一句话试试 · Say Hello to AI</h3><p>装好之后，在输入框打或说：<em>"你好，请帮我介绍一下你自己"</em>——您会惊讶于回答多么自然。接下来您可以问任何问题。<br><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Type or speak: "你好，请帮我介绍一下你自己." You won't believe the reply.</b></p></div>
+    <div class="tli fu" style="transition-delay:.15s"><div class="tld"></div><span class="tln">04</span><h3>帮您做第一件小事 · Do Something Real</h3><p>试试发一张旧照片，说"帮我修一修"；或者输入菜名，说"帮我查一个高血压的菜谱"。每一次成功，都是积累信心。<br><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Restore a photo. Plan a meal. Each win builds your confidence.</b></p></div>
+    <div class="tli fu" style="transition-delay:.2s"><div class="tld"></div><span class="tln">05</span><h3>和家人分享成果 · Share & Celebrate</h3><p>把修复好的照片发家庭群，把AI旅游计划发给孩子看。最有成就感的时刻，就是看到身边的人从"怀疑→惊讶→支持"。<br><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Send that AI-restored photo to your family group chat. Watch the reactions grow from confused to proud.</b></p></div>
+  </div>
+</div>
+</section>
+
+<!-- ======== 推荐工具 ======== -->
+<section style="padding:120px 0;background:var(--lb);border-top:1px solid rgba(0,0,0,.04);">
+<div class="c">
+  <div style="text-align:center;margin-bottom:56px">
+    <div class="seb fu">循序渐进 · Pick Your Tool</div>
+    <h2 class="st fu">推荐入门工具<br><span class="st-en" style="margin-top:10px">Start Here — Five Tools to Try</span></h2>
+    <p class="ss fu" style="margin:12px auto 0">选一个您觉得好操作的，从今天开始。</p>
+    <p class="ss-en fu">Pick one, download it, and try it. Today.</p>
+  </div>
+
+  <div class="pr fu">
+    <div><span class="bt" style="background:rgba(204,78,60,.1);color:var(--aw);margin-bottom:12px;display:inline-block">中文友好 · 中文most · Free</span><h3>文心一言 · Ernie Bot</h3><p style="color:var(--dark-soft);font-weight:300">百度出品，中文世界数据最丰富的AI对话工具。会用微信就能上手。<br>最推荐给完全零基础的老人——<em>先跟它聊十分钟</em>。</p><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Baidu's flagship chatbot with unmatched Chinese language understanding</b></div>
+    <div class="pv" style="font-size:70px;background:linear-gradient(160deg,#fbeae4,#f0c4b0)">🤖</div>
+  </div>
+  <div class="pr fu">
+    <div class="pv" style="font-size:70px;background:linear-gradient(160deg,#e8f4ea,#b8e0c4);order:2">🎙️</div>
+    <div style="order:1"><span class="bt" style="background:rgba(61,122,74,.1);color:var(--agreen);margin-bottom:12px;display:inline-block">语音对话 · Voice First · Easiest</span><h3>AI豆包 · Doubao</h3><p style="color:var(--dark-soft);font-weight:300">不用打字，<em>开口说话</em>就能跟它对话。问菜谱、查天气、翻译菜单、找路口，全程语音完成。对手指不灵活、视力不好的老人特别友好。</p><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">By ByteDance. Talk naturally — it listens, understands, and replies.</b></div>
+  </div>
+  <div class="pr fu">
+    <div><span class="bt" style="background:rgba(201,168,76,.15);color:#8B6914;margin-bottom:12px;display:inline-block">情感价值 · 老照片 · Emotional</span><h3>AI老照片修复 · Photo Restore</h3><p>上传泛黄模糊的旧照片，AI几分钟内恢复高清彩色版。发给牵挂的人，<em>这就是最好的礼物</em>。</p><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Upload a faded photo — color correction, scratch removal, upscale — done.</b></div>
+    <div class="pv" style="font-size:70px;background:linear-gradient(160deg,#fdf3dc,#f0d9a0)">🏞️</div>
+  </div>
+  <div class="pr fu">
+    <div class="pv" style="font-size:70px;background:linear-gradient(160deg,#eaeff7,#b8d0f0);order:2">🎵</div>
+    <div style="order:1"><span class="bt" style="background:rgba(56,120,200,.1);color:var(--ab);margin-bottom:12px;display:inline-block">乐趣 · AI作曲音乐 · For Fun</span><h3>AI唱歌 · Suno / AI Music</h3><p>输入"帮我写一首怀念童年大院的老歌"，几十秒后专属音乐诞生了。一辈子可能都没人给您写过歌。</p><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Describe the mood — AI composes a full song. Share the surprise with your family.</b></div>
+  </div>
+  <div class="pr fu">
+    <div><span class="bt" style="background:rgba(150,150,150,.1);color:var(--muted);margin-bottom:12px;display:inline-block">出游量身定制 · Plans</span><h3>AI旅行规划师 · Travel Planner</h3><p>告诉AI目的地、人数、预算和特殊需求，它生成包含食宿、景点、交通、注意事项的完整行程。精确到每天建议几点出发。</p><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Send your trip details — get a full day-by-day itinerary including accessibility tips.</b></div>
+    <div class="pv" style="font-size:70px;background:linear-gradient(160deg,#f0efec,#ddd4c8)">🧳</div>
+  </div>
+</div>
+</section>
+
+<!-- ======== TUTORIALS ======== -->
+<section id="tutorial1" style="padding:120px 0 0;background:var(--cream);">
+<div class="c">
+  <div style="text-align:center;margin-bottom:64px">
+    <div class="seb fu">手把手教您 · Step-by-Step Guides</div>
+    <h2 class="st fu">AI入门必学的<br><b>5个实用教程</b></h2>
+    <div class="st-en fu" style="margin-top:8px">Five simple tutorials. Follow along and you'll be amazed what you can do.</div>
+    <p class="ss fu" style="margin:14px auto 0">每个教程只说一件事，照着做就能学会。</p>
+    <p class="ss-en fu">One task at a time. No jargon. Just follow the steps.</p>
+  </div>
+</div>
+</section>
+
+<div style="background:white;padding:80px 0">
+<div class="c">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+    <div class="fu"><span class="bt" style="background:rgba(204,78,60,.1);color:var(--aw)">基础教程·第一步 · Tutorial 1</span>
+      <h3 style="font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700;line-height:1.3;margin:16px 0 20px">用AI修复一张<em style="color:var(--aw)">老照片</em></h3>
+      <div style="font-size:15px;color:var(--dark-soft);line-height:2.2">
+        <p><strong>① 准备照片</strong> — 找到旧照片用手机拍好存在相册里。</p>
+        <p><strong>② 打开AI修复工具</strong> — 微信搜索"老照片修复"小程序，或在应用商店下载"美图秀秀""醒图"。</p>
+        <p><strong>③ 上传照片</strong> — 点击"上传"或"拍照"。</p>
+        <p><strong>④ 一键修复</strong> — 等待10秒～1分钟，AI自动处理。</p>
+        <p><strong>⑤ 保存分享</strong> — 保存去相册，发家庭群。<br><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--muted)">Upload a photo · tap one-tap restore · save · share.</span></p>
+        <p style="margin-top:16px;padding:16px 20px;background:var(--lb);border-radius:12px;border-left:4px solid var(--aw);font-size:14px">💡 进阶：试试"黑白上色""模糊变清晰"，在美图秀秀里都有。</p>
+      </div>
+    </div>
+    <div class="fu" style="text-align:center;padding-top:20px"><span style="font-size:100px;display:block;margin-bottom:12px">🖼️</span><b style="font-size:15px;color:var(--muted)">Before & After</b><div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="background:linear-gradient(160deg,#ddd,#bbb);border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;font-size:40px">🖼️</div><div style="background:linear-gradient(160deg,#fbeae4,#f0c4b0);border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;font-size:40px">✨</div></div><p style="font-size:13px;color:var(--muted);margin-top:10px"><em style="font-family:'Playfair Display',serif">Restore in one tap</em></p></div>
+  </div>
+</div>
+</div>
+
+<div class="tut-alt">
+<div class="c">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+    <div class="fu" style="text-align:center;padding-top:20px;order:1"><span style="font-size:100px;display:block;margin-bottom:12px">🍳</span><b style="font-size:15px;color:var(--muted)">Meal Planning</b>
+
+</div>
+    <div class="fu" style="padding-top:4px">
+      <span class="bt" style="background:rgba(61,122,74,.1);color:var(--agreen)">基础教程·第二步 · Tutorial 2</span>
+      <h3 style="font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700;line-height:1.3;margin:16px 0 20px;color:var(--agreen)">用AI定制您的<em style="color:var(--agreen)">专属菜谱</em></h3>
+      <div style="font-size:15px;color:var(--dark-soft);line-height:2.2">
+        <p><strong>① 打开AI助手</strong> — 文心一言、豆包或DeepSeek均可。</p>
+        <p><strong>② 开口告诉AI您的情况</strong>：<br><span style="display:block;padding:12px 16px;background:var(--lb);border-radius:10px;border-left:3px solid var(--agreen);margin:8px 0;font-size:15px">"我高血压，今天有猪排骨、冬瓜、番茄、香菇，帮我搭配三个少盐少油的菜。"</span></p>
+        <p><strong>③ 追问细节</strong>：<br>"做法详细点，我手慢。""这几个菜盐量分别放多少？"</p>
+        <p><strong>④ 每周备菜</strong> — 把冰箱里的食材告诉AI，让它"看着安排"一周菜谱。</p>
+        <p style="margin-top:16px;padding:16px 20px;background:#E8F5EC;border-radius:12px;border-left:4px solid var(--agreen);font-size:14px">💡 AI菜谱还能帮您按健康需求调整：高蛋白高纤维、低GI、减少胆固醇专用。</p>
+      </div>
+      <b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Open your AI app · describe what you need · it delivers the recipe, step by step.</b>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+    <div class="fu" style="padding-top:4px">
+      <span class="bt" style="background:rgba(56,120,200,.1);color:#3878C8">基础教程·第三步 · Tutorial 3</span>
+      <h3 style="font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700;line-height:1.3;margin:16px 0 20px">用AI读懂您的<em style="color:#3878C8">体检报告</em></h3>
+      <div style="font-size:15px;color:var(--dark-soft);line-height:2.2">
+        <p><strong>① 拍好报告</strong> — 光线充足，文字清晰。</p>
+        <p><strong>② 添加图片到AI对话</strong> — 豆包、文心一言都支持上传图片。</p>
+        <p><strong>③ 这样提问</strong>：<br><span style="display:block;padding:12px 16px;background:#E6F0FA;border-radius:10px;border-left:3px solid #3878C8;margin:8px 0;font-size:15px">"请逐条解读这份体检报告，用大白话告诉我每项指标代表什么，哪些需要注意，给我生活建议。请尽量简单。"</span></p>
+        <p><strong>Dialogue with AI</strong>：<br>"这个指标高了一倍，我应该吃什么？""平时要注意什么？""多久复查？"</p>
+        <p style="margin-top:16px;padding:16px 20px;background:#E6F0FA;border-radius:12px;border-left:4px solid #3878C8;font-size:14px">⚠️ AI是参考解读，治疗方案和诊断一定要找医生确认。</p>
+      </div>
+      <b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Photo upload · ask for plain-language interpretation · follow up with specific questions.</b>
+    </div>
+    <div class="fu" style="text-align:center;padding-top:20px"><span style="font-size:100px;display:block;margin-bottom:12px">💊</span><b style="font-size:15px;color:var(--muted)">Learn Your Numbers</b><div style="margin-top:20px;text-align:left"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="padding:20px;background:var(--cloud-lb, #f0efec);border-radius:12px;text-align:center"><span style="font-size:28px">🩸</span><p style="font-size:13px;margin-top:6px;color:var(--dark-soft)">胆固醇<br>Cholesterol</p></div><div style="padding:20px;background:#E6F0FA;border-radius:12px;text-align:center"><span style="font-size:28px">🫁</span><p style="font-size:13px;margin-top:6px;color:var(--dark-soft)">肝功能<br>Liver Function</p></div><div style="padding:20px;background:#E8F5EC;border-radius:12px;text-align:center"><span style="font-size:28px">🦴</span><p style="font-size:13px;margin-top:6px;color:var(--dark-soft)">骨密度<br>Bone Density</p></div><div style="padding:20px;background:#FDF3DC;border-radius:12px;text-align:center"><span style="font-size:28px">🧠</span><p style="font-size:13px;margin-top:6px;color:var(--dark-soft)">认知筛查<br>Cognition</p></div></div></div><p style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic;margin-top:12px">AI explains every line, in plain Chinese.</p></div>
+  </div>
+</div>
+</div>
+
+<!-- Tutorial 4: Travel Planning -->
+<div style="background:var(--lb);padding:80px 0;border-top:1px solid rgba(0,0,0,.04)">
+<div class="c">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+    <div class="fu" style="text-align:center;padding-top:20px;order:1"><span style="font-size:100px;display:block;margin-bottom:12px">✈️</span><b style="font-size:15px;color:var(--muted)">Smart Itinerary</b>
+      <div style="margin-top:20px;text-align:left">
+        <div style="padding:16px 20px;background:white;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <span style="font-size:20px">📅</span><p style="font-size:13px;margin-top:6px;color:var(--dark-soft)"><strong>Day 1 · Hangzhou</strong><br>Breakfast at West Lake → Temple → Lunch → Siesta → Evening stroll</p>
+        </div>
+        <div style="padding:16px 20px;background:white;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <span style="font-size:20px">🏨</span><p style="font-size:13px;margin-top:6px;color:var(--dark-soft)"><strong>Hotel picked by AI</strong><br>Ramp access · near restaurants · budget friendly</p>
+        </div>
+        <div style="padding:16px 20px;background:white;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <span style="font-size:20px">🚇</span><p style="font-size:13px;margin-top:6px;color:var(--dark-soft)"><strong>Transport routed</strong><br>Metro times · taxi apps · walking routes</p>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic;margin-top:12px">AI thinks so you don't have to.</p>
+    </div>
+    <div class="fu">
+      <span class="bt" style="background:rgba(201,168,76,.15);color:#8B6914">基础教程·第四步 · Tutorial 4</span>
+      <h3 style="font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700;line-height:1.3;margin:16px 0 20px">用AI制定<em style="color:#8B6914">出行旅行计划</em></h3>
+      <div style="font-size:15px;color:var(--dark-soft);line-height:2.2">
+        <p><strong>① 告诉AI您的需求</strong>：</p>
+        <p style="padding:16px 20px;background:white;border-radius:12px;margin:10px 0;border-left:4px solid #C9A84C;font-size:15px"><em>"我68岁，下周四出发杭州玩3天，和老伴一起，腿脚没问题但会走累。帮我做行程，含食宿景点、交通、注意每一步是否有台阶、每人预算2000。"</em></p>
+        <p><strong>② AI给出完整行程</strong> — 机票、酒店、路线、景点、餐厅，应有尽有。</p>
+        <p><strong>③ 继续追问</strong>：<br>"这两家酒店环境好不好？""有没有台阶少的路线？""当地允许拍照吗？"</p>
+        <p style="margin-top:16px;padding:16px 20px;background:var(--lb);border-radius:12px;border-left:4px solid #C9A84C;font-size:14px">💡 旅行前请AI做专门检查清单：天气、地铁时间、无障碍设施、当地风土人情。</p>
+      </div>
+      <b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Share trip details · get a day-by-day plan with hotels, food, sights and accessibility notes.</b>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Tutorial 5: Voice Translation -->
+<div style="background:white;padding:80px 0 120px">
+<div class="c">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start">
+    <div class="fu">
+      <span class="bt" style="background:rgba(100,100,100,.1);color:var(--muted)">基础教程·第五步 · Tutorial 5</span>
+      <h3 style="font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700;line-height:1.3;margin:16px 0 20px">用AI当您的<em style="color:var(--muted)">随身翻译</em></h3>
+      <div style="font-size:15px;color:var(--dark-soft);line-height:2.2">
+        <p><strong>方式一：拍照翻译</strong> — 下载"有道翻译"或"讯飞翻译"，对着外文菜单、路牌、药品说明书拍照，AI立刻译成中文。</p>
+        <p><strong>方式二：实时对话</strong> — 开启Google翻译的<em>对话模式</em>，说中文→AI翻外语念出；老外说话→AI翻中文读给您听。</p>
+        <p><strong>方式三：文字翻译</strong> — 直接发给您的AI助手："请把这段话翻译成中文口语版"。</p>
+        <p style="margin-top:16px;padding:16px 20px;background:var(--lb);border-radius:12px;border-left:4px solid var(--aw);font-size:14px">💡 出发前请AI列一张<I>"出国旅行100句实用英语"</I>清单，免得到处翻书。</p>
+      </div>
+      <b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">Photo translate · conversation mode · instant text translate — AI understands all three.</b>
+    </div>
+    <div class="fu" style="text-align:center;padding-top:20px"><span style="font-size:100px;display:block;margin-bottom:12px">🌍</span>
+      <div style="text-align:left">
+        <div style="padding:16px 20px;background:linear-gradient(135deg,#E6F0FA,#c5daf0);border-radius:12px;margin-bottom:10px"><p style="font-size:14px;color:#3878C8"><strong>拍照翻译 Photo Translate</strong><br>菜名、路牌、说明书一照便译</p></div>
+        <div style="padding:16px 20px;background:linear-gradient(135deg,#E8F4EC,#c8e8d0);border-radius:12px;margin-bottom:10px"><p style="font-size:14px;color:var(--agreen)"><strong>实时对话 Live Translate</strong><br>双方实时语音互译</p></div>
+        <div style="padding:16px 20px;background:linear-gradient(135deg,#fbeae4,#f5c9b8);border-radius:12px"><p style="font-size:14px;color:var(--aw)"><strong>AI问答翻译 Q&A</strong><br>发文字直接出中文口语版</p></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic;margin-top:12px">Three ways to go global — with your AI.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======== FAQ ======== -->
+<section class="fqs" id="faq" style="background:white">
+<div class="c">
+  <div style="text-align:center;margin-bottom:20px">
+    <div class="seb fu">常见问题 · FAQ</div>
+    <h2 class="st fu">常见问题</h2><span class="st-en" style="margin-top:8px">Got questions? We've got answers.</span>
+  </div>
+  <div class="fql">
+    <div class="fqi fu">
+      <div class="fqq" onclick="this.parentNode.classList.toggle('open')">AI会不会把我的秘密告诉别人？<span style="font-size:13px;color:var(--muted)" class="faq-en" style="padding-left:16px;font-style:italic;display:inline">Will AI share my secrets?</span></div>
+      <div class="fqa"><p>正规AI会保护您的隐私，但<strong>不要跟AI说银行卡密码、身份证号</strong>。凡是涉及钱的对话都不要告诉AI。记住——您不让AI知道的事，它就不会说出去。</p></div>
+    </div>
+    <div class="fqi fu">
+      <div class="fqq" onclick="this.parentNode.classList.toggle('open')">我70岁了，还能学会吗？<span style="font-size:13px;color:var(--muted)" class="faq-en" style="padding-left:16px;font-style:italic;display:inline">Is 70 too old to learn?</span></div>
+      <div class="fqa"><p>完全可以。您已经学会了用微信、健康码和打车——AI跟它们一样，<em>只是一个新工具</em>。跟它说话就行，您的能力一点不比年轻人差。</p></div>
+    </div>
+    <div class="fqi fu">
+      <div class="fqq" onclick="this.parentNode.classList.toggle('open')">AI说的一定是对的吗？<span style="font-size:13px;color:var(--muted)" class="faq-en" style="padding-left:16px;font-style:italic;display:inline">Is everything AI says true?</span></div>
+      <div class="fqa"><p>不一定。AI偶尔会"一本正经地胡说八道"。<strong>吃药剂量、就医建议、投资决策</strong>——重大问题还是要找医生、子女、专业机构确认。</p></div>
+    </div>
+    <div class="fqi fu">
+      <div class="fqq" onclick="this.parentNode.classList.toggle('open')">AI要花很多钱吗？<span style="font-size:13px;color:var(--muted)" class="faq-en" style="padding-left:16px;font-style:italic;display:inline">Is AI expensive?</span></div>
+      <div class="fqa"><p>大部分好用的AI工具对普通用户<strong>完全免费</strong>：文心一言、豆包、DeepSeek、讯飞星火都有免费版，足够日常使用。先免费试，喜欢再考虑付费。</p></div>
+    </div>
+    <div class="fqi fu">
+      <div class="fqq" onclick="this.parentNode.classList.toggle('open')">AI会帮我投资赚钱吗？<span style="font-size:13px;color:var(--muted)" class="faq-en" style="padding-left:16px;font-style:italic;display:inline">Can AI help me make money?</span></div>
+      <div class="fqa"><p><strong>不会。</strong>AI能分析公开新闻和政策，但<em>没有任何AI能保证帮您赚钱</em>。凡推荐"AI炒股""AI理财""AI投资"都是骗局。<br><b style="font-size:13px;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic">No AI can guarantee profits. Anything claiming profits = scam.</b></p></div>
+    </div>
+    <div class="fqi fu">
+      <div class="fqq" onclick="this.parentNode.classList.toggle('open')">子女不在身边，没人教我怎么办？<span style="font-size:13px;color:var(--muted)" class="faq-en" style="padding-left:16px;font-style:italic;display:inline">No family help nearby?</span></div>
+      <div class="fqa"><p>社区、老年大学、图书馆有免费"智能手机+AI使用"公益课程。也可以让远方的子女<em>视频远程教您</em>，花15分钟就够上手一个功能。</p></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ======== CLOSING ======== -->
+<section style="padding:140px 0 120px;text-align:center;background:var(--cream);">
+<div class="c">
+  <div class="fu">
+    <p style="font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:28px">Last Word</p>
+    <h2 style="font-family:'Noto Serif SC',serif;font-size:clamp(36px,5vw,60px);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin-bottom:28px">
+      科技不会等任何人<br>但<em style="color:var(--aw);font-style:normal">您也不需要追赶</em>
+      <span class="st-en" style="font-size:18px;margin-top:10px">Technology moves fast. You don't have to chase it — just start.</span></h2>
+    <p style="font-size:19px;color:var(--dark-soft);font-weight:300;max-width:520px;margin:0 auto">
+      今天，就问AI一个问题。<br>
+     哪怕只是简单的 <em>"今天适合出门散步吗？"</em> ——这就是开始。
+    </p>
+    <p style="font-family:'Playfair Display',serif;font-style:italic;color:var(--muted);font-size:15px;margin-top:10px">Today, just ask: "Is today good for a walk?" That's all it takes to begin.</p>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p><strong>AI就在身边 · AI All Around You</strong></p>
+  <p style="margin-top:6px">让科技温暖每一个晚年 · Make Technology Warm Every Senior Life · 内容仅供参考 · Content for reference only</p>
+  <p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,.3)">Powered by belief that technology belongs to everyone, regardless of age.</p>
+</footer>
+
+<script>
+// Observer
+const O=new IntersectionObserver((entries)=>{entries.forEach((e)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),50);O.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.fu').forEach(el=>O.observe(el));
+
+// Smooth scroll nav
+document.querySelectorAll('.ni a').forEach(link=>{link.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(link.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+
+window.addEventListener('scroll',()=>{document.querySelector('.nav').style.background=window.scrollY>60?'rgba(255,255,255,.96)':'rgba(255,255,255,.92)'});
+
+// Active section highlight
+const secs=document.querySelectorAll('section[id]');
+const alinks=document.querySelectorAll('.ni a');
+window.addEventListener('scroll',()=>{const y=window.scrollY+120;for(const s of secs){const n=s.id;if(y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight){alinks.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='\#'+n)a.classList.add('active')});break}}},{passive:true});
+</script>
+</body>
+</html>
